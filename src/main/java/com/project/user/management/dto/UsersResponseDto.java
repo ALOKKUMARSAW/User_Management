@@ -27,6 +27,10 @@ public class UsersResponseDto {
 		this.address = address;
 		this.dpUrl = dpUrl;
 	}
+	public void setId(Long id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setId'");
+    }
 	public String getUsername() {
 		return username;
 	}

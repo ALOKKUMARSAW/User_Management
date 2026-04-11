@@ -17,7 +17,7 @@ import com.project.user.management.service.UsersService;
 @RestController
 public class UsersController {
 
-	UsersService service;
+	private final UsersService service;
 
 	public UsersController(UsersService service) {
 		super();
@@ -37,7 +37,7 @@ public class UsersController {
 		return service.viewAllUsers();
 	}
 	@PutMapping("/updateUser")
-	public String updateUser(@RequestBody Users user) {
+	public UsersResponseDto updateUser(@RequestBody Users user) {
 		return service.updateUser(user);
 	}
 	@GetMapping("/deleteUser/{id}")
