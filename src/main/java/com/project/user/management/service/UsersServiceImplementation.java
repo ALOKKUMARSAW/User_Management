@@ -23,47 +23,17 @@ public class UsersServiceImplementation implements UsersService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Override
-    public String register(UsersRequestDto userDto) {
+	@Override
+	public String register(UsersRequestDto user) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
-        if (repo.existsByUsername(userDto.getUsername())) {
-            return "Username already exists";
-        }
-
-        if (repo.existsByEmail(userDto.getEmail())) {
-            return "Email already exists";
-        }
-
-        if (repo.existsByMobile(userDto.getMobile())) {
-            return "Mobile number already exists";
-        }
-
-        Users user = new Users();
-        user.setUsername(userDto.getUsername());
-        user.setEmail(userDto.getEmail());
-        user.setPassword(passwordEncoder.encode(userDto.getPassword()));
-        user.setMobile(userDto.getMobile());
-        user.setDob(userDto.getDob());
-        user.setGender(userDto.getGender());
-        user.setAddress(userDto.getAddress());
-        user.setDpUrl(userDto.getDpUrl());
-
-        repo.save(user);
-
-        return "User registered successfully";
-    }
-
-    @Override
-    public UsersResponseDto searchUser(Long id) {
-        Optional<Users> optionalUser = repo.findById(id);
-
-        if (optionalUser.isEmpty()) {
-            return null;
-        }
-
-        Users user = optionalUser.get();
-        return mapToResponseDto(user);
-    }
+	@Override
+	public UsersResponseDto searchUser(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
     @Override
     public List<UsersResponseDto> viewAllUsers() {
